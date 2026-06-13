@@ -124,6 +124,7 @@ export const characters: Character[] = [
   {
     id: "puppet",
     name: "Puppet",
+    wikiTitle: "The Puppet",
     firstGame: "Five Nights at Freddy's 2",
     releaseYear: 2014,
     species: "Humanoid",

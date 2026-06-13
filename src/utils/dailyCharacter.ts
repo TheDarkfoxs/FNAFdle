@@ -1,5 +1,5 @@
 import type { Character } from '../types/character'
-import { characters } from '../data/characters'
+import { characters } from '../data/characters.with-images'
 
 /**
  * Gets the daily character deterministically based on the current date (local timezone).

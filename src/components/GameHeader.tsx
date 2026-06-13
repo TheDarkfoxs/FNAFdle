@@ -1,5 +1,5 @@
 import React from 'react'
-import { Calendar, Play, Skull, Sliders } from 'lucide-react'
+import { Calendar, Play, Sliders } from 'lucide-react'
 
 interface GameHeaderProps {
   isFreePlay: boolean
@@ -31,15 +31,14 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
         <Sliders className="w-5 h-5" />
       </button>
 
-      {/* Creepy Skull Logo Indicator */}
-      <div className="flex items-center gap-2 mb-2 text-red-600/90 text-glow-red animate-pulse">
-        <Skull className="w-8 h-8" />
+      {/* Logo Image */}
+      <div className="mb-2 select-none pointer-events-none">
+        <img
+          src="/FNAFdle-logo.png"
+          alt="FNAFdle Logo"
+          className="h-32 sm:h-44 md:h-52 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(239,68,68,0.4)]"
+        />
       </div>
-
-      {/* Spooky Header Title */}
-      <h1 className="font-display font-extrabold text-5xl md:text-6xl text-red-600 uppercase tracking-widest text-glow-red leading-none select-none mb-1">
-        FNAF<span className="text-zinc-200 text-glow-purple">dle</span>
-      </h1>
 
       {/* Subtitle */}
       <p className="text-zinc-400 font-sans text-sm md:text-base tracking-wide max-w-md mt-1">

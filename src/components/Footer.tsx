@@ -9,8 +9,9 @@ export const Footer: React.FC = () => {
           Made with <Heart className="w-3 h-3 text-red-700 fill-red-700 animate-pulse" /> for FNAF fans.
         </p>
         <p className="max-w-xl leading-relaxed text-zinc-700">
-          Disclaimer: This is a fan-made, non-commercial educational project for portfolio demonstration.
-          Five Nights at Freddy's and all characters are properties of Scott Cawthon and their respective owners.
+          Disclaimer: Character data and images may reference community-maintained Fandom Wiki pages. 
+          Five Nights at Freddy’s and all characters are properties of Scott Cawthon and their respective owners. 
+          This is a fan-made, non-commercial educational portfolio project.
         </p>
       </div>
     </footer>

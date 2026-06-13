@@ -81,6 +81,7 @@ export const GuessRow: React.FC<GuessRowProps> = ({ guessResult, secretCharacter
           status={cell.status}
           delayIndex={index}
           comparisonDetail={cell.comparisonDetail}
+          character={cell.label === 'Character' ? character : undefined}
         />
       ))}
     </div>

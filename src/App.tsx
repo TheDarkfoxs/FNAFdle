@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import confetti from 'canvas-confetti'
-import { characters } from './data/characters'
+import { characters } from './data/characters.with-images'
 import type { Character, GuessResult } from './types/character'
 import { compareCharacters } from './utils/compareCharacters'
 import { getDailyCharacter, getRandomCharacter } from './utils/dailyCharacter'

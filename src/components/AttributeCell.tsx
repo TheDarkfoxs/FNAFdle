@@ -1,6 +1,7 @@
 import React from 'react'
-import type { MatchStatus } from '../types/character'
+import type { MatchStatus, Character } from '../types/character'
 import { ArrowDown, ArrowUp } from 'lucide-react'
+import { CharacterAvatar } from './CharacterAvatar'
 
 interface AttributeCellProps {
   label: string
@@ -8,6 +9,7 @@ interface AttributeCellProps {
   status: MatchStatus
   delayIndex: number // Used to stagger the flip animations
   comparisonDetail?: 'higher' | 'lower' | null // For numeric comparisons like releaseYear
+  character?: Character
 }
 
 export const AttributeCell: React.FC<AttributeCellProps> = ({
@@ -16,6 +18,7 @@ export const AttributeCell: React.FC<AttributeCellProps> = ({
   status,
   delayIndex,
   comparisonDetail,
+  character,
 }) => {
   // Determine Tailwind background and text colors based on match status
   const getStatusClasses = () => {
@@ -43,29 +46,35 @@ export const AttributeCell: React.FC<AttributeCellProps> = ({
 
   return (
     <div
-      className={`w-full h-12 sm:h-16 flex flex-col items-center justify-center border text-center p-1 sm:p-2 rounded-xl transition-all duration-300 select-none cell-flip ${getStatusClasses()}`}
+      className={`w-full aspect-square flex flex-col items-center justify-center border text-center rounded-xl transition-all duration-300 select-none cell-flip overflow-hidden ${
+        character ? 'p-0' : 'p-1 sm:p-2'
+      } ${getStatusClasses()}`}
       style={{
         animationDelay,
         animationFillMode: 'backwards',
       }}
       title={label}
     >
-      {/* Main value display */}
-      <span className="text-[10px] sm:text-xs md:text-sm font-bold font-sans break-words line-clamp-2 max-w-full flex items-center justify-center gap-0.5 sm:gap-1">
-        {displayValue()}
+      {character ? (
+        <CharacterAvatar character={character} size="full" />
+      ) : (
+        /* Main value display */
+        <span className="text-[10px] sm:text-xs md:text-sm font-bold font-sans break-words line-clamp-2 max-w-full flex items-center justify-center gap-0.5 sm:gap-1">
+          {displayValue()}
 
-        {/* Release year helper arrows */}
-        {comparisonDetail === 'higher' && (
-          <span title="Secret character is older (lower year)">
-            <ArrowDown className="w-3.5 h-3.5 text-zinc-300 animate-bounce" />
-          </span>
-        )}
-        {comparisonDetail === 'lower' && (
-          <span title="Secret character is newer (higher year)">
-            <ArrowUp className="w-3.5 h-3.5 text-zinc-300 animate-bounce" />
-          </span>
-        )}
-      </span>
+          {/* Release year helper arrows */}
+          {comparisonDetail === 'higher' && (
+            <span title="Secret character is older (lower year)">
+              <ArrowDown className="w-3.5 h-3.5 text-zinc-300 animate-bounce" />
+            </span>
+          )}
+          {comparisonDetail === 'lower' && (
+            <span title="Secret character is newer (higher year)">
+              <ArrowUp className="w-3.5 h-3.5 text-zinc-300 animate-bounce" />
+            </span>
+          )}
+        </span>
+      )}
     </div>
   )
 }

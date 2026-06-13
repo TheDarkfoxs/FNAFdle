@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { Character, GuessResult } from '../types/character'
-import { Copy, Check, RotateCcw, Award, Play } from 'lucide-react'
+import { Copy, Check, RotateCcw, Award, Play, ExternalLink } from 'lucide-react'
+import { CharacterAvatar } from './CharacterAvatar'
 
 interface GameResultCardProps {
   guesses: GuessResult[]
@@ -84,16 +85,33 @@ export const GameResultCard: React.FC<GameResultCardProps> = ({
         </p>
 
         {/* Correct Character Summary Block */}
-        <div className="bg-zinc-950/70 border border-zinc-900 rounded-xl p-4 mb-6 flex flex-col items-center">
-          <span className="text-[10px] text-zinc-500 uppercase font-display tracking-wider mb-1">
+        <div className="bg-zinc-950/70 border border-zinc-900 rounded-xl p-4 mb-6 flex flex-col items-center gap-3">
+          <span className="text-[10px] text-zinc-500 uppercase font-display tracking-wider">
             The Secret Character Was
           </span>
-          <span className="font-display text-xl sm:text-2xl text-zinc-100 tracking-wide font-bold mb-1">
-            {secretCharacter.name}
-          </span>
-          <span className="text-xs text-zinc-400 font-sans bg-zinc-900/60 py-1 px-3 border border-zinc-850/80 rounded-full">
-            {secretCharacter.firstGame} ({secretCharacter.releaseYear})
-          </span>
+
+          <CharacterAvatar character={secretCharacter} size="lg" />
+
+          <div className="flex flex-col items-center">
+            <span className="font-display text-xl sm:text-2xl text-zinc-100 tracking-wide font-bold mb-1">
+              {secretCharacter.name}
+            </span>
+            <span className="text-xs text-zinc-400 font-sans bg-zinc-900/60 py-1 px-3 border border-zinc-850/80 rounded-full mb-1">
+              {secretCharacter.firstGame} ({secretCharacter.releaseYear})
+            </span>
+
+            {secretCharacter.image && secretCharacter.imagePageUrl && (
+              <a
+                href={secretCharacter.imagePageUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[10px] text-zinc-500 hover:text-red-400 font-sans flex items-center gap-1 transition-colors duration-150 border-b border-dashed border-zinc-800 hover:border-red-950"
+              >
+                Image: Fandom Pizza Wiki
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Call to Actions / Sharing */}

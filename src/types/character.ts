@@ -9,7 +9,10 @@ export type Character = {
   group: string
   role: string
   isAnimatronic: boolean
+  wikiTitle?: string
   image?: string
+  imageSource?: string
+  imagePageUrl?: string
 }
 
 export type MatchStatus = 'correct' | 'partial' | 'incorrect'

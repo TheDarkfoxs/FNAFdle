@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Search, Sparkles } from 'lucide-react'
 import type { Character } from '../types/character'
+import { CharacterAvatar } from './CharacterAvatar'
 
 interface CharacterSearchProps {
   characters: Character[]
@@ -177,11 +178,14 @@ export const CharacterSearch: React.FC<CharacterSearchProps> = ({
                   : 'text-zinc-300 hover:bg-zinc-900/50'
               }`}
             >
-              <div>
-                <span className="font-semibold block text-sm sm:text-base font-sans">{char.name}</span>
-                <span className="text-xs text-zinc-500 font-sans">
-                  {char.firstGame} • {char.species}
-                </span>
+              <div className="flex items-center gap-3">
+                <CharacterAvatar character={char} size="sm" />
+                <div>
+                  <span className="font-semibold block text-sm sm:text-base font-sans">{char.name}</span>
+                  <span className="text-xs text-zinc-500 font-sans">
+                    {char.firstGame} • {char.species}
+                  </span>
+                </div>
               </div>
               <span className="text-xs px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800 uppercase tracking-widest font-display scale-90">
                 {char.group}
